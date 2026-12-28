@@ -74,7 +74,7 @@ export const content = {
         "Soy Manuel Vera, analista de datos de marketing en Cochabamba, Bolivia. Entre noviembre de 2024 y noviembre de 2026 trabajé en Engage Media Solutions (antes BAMC Incubator), donde mi trabajo era que nadie tuviera que armar un reporte a mano.",
         "Automaticé el reporte semanal de Meta Ads con Python, pandas y ReportLab para más de ocho clientes, y el tiempo que se le dedica bajó un 80%. Construí dashboards en Next.js que unen Meta Ads, Klaviyo y Shopify para clientes de legal, fintech y e-commerce.",
         "Para The Founders Law armé un sistema que clasifica y atribuye más de 1.000 leads por semana, cruzando Meta Ads con su CRM en GoHighLevel. Y conecté la API de Claude para que los números lleguen explicados en lenguaje natural.",
-        "Antes pasé dos años y medio en la Compañía Boliviana de Tickets y Controles, analizando ventas y clientes con Power BI y Tableau. Estudié Ingeniería Financiera en la Universidad Católica Boliviana San Pablo.",
+        "Antes pasé dos años y medio en Clicket.bo (Compañía Boliviana de Tickets y Controles), analizando ventas y clientes con Power BI y Tableau. Estudié Ingeniería Financiera en la Universidad Católica Boliviana San Pablo.",
         "Busco un equipo de marketing o una agencia donde los datos decidan el presupuesto. Si es el tuyo, hablemos.",
       ],
       highlight: "el tiempo que se le dedica bajó un 80%",
@@ -137,8 +137,8 @@ export const content = {
           ],
         },
         {
-          role: "Customer Operations Analyst",
-          company: "Compañía Boliviana de Tickets y Controles",
+          role: "Analista de datos / Customer Operations Analyst",
+          company: "Clicket.bo (Compañía Boliviana de Tickets y Controles)",
           period: "Abr 2022 a nov 2024",
           bullets: [
             "Análisis de datos de ventas y clientes para los equipos comerciales y administrativos.",
@@ -216,7 +216,7 @@ export const content = {
         "I'm Manuel Vera, a marketing data analyst based in Cochabamba, Bolivia. From November 2024 to November 2026 I worked at Engage Media Solutions (formerly BAMC Incubator), where my job was making sure nobody built a report by hand.",
         "I automated the weekly Meta Ads report with Python, pandas and ReportLab for more than eight clients, and the time it takes dropped by 80%. I built Next.js dashboards that join Meta Ads, Klaviyo and Shopify for clients in legal, fintech and e-commerce.",
         "For The Founders Law I built a system that classifies and attributes more than 1,000 leads a week, matching Meta Ads against their GoHighLevel CRM. And I wired in the Claude API so the numbers arrive explained in plain language.",
-        "Before that I spent two and a half years at Compañía Boliviana de Tickets y Controles, analysing sales and customers with Power BI and Tableau. I studied Financial Engineering at Universidad Católica Boliviana San Pablo.",
+        "Before that I spent two and a half years at Clicket.bo (Compañía Boliviana de Tickets y Controles), analysing sales and customers with Power BI and Tableau. I studied Financial Engineering at Universidad Católica Boliviana San Pablo.",
         "I'm looking for a marketing team or agency where data decides the budget. If that's yours, let's talk.",
       ],
       highlight: "the time it takes dropped by 80%",
@@ -279,8 +279,8 @@ export const content = {
           ],
         },
         {
-          role: "Customer Operations Analyst",
-          company: "Compañía Boliviana de Tickets y Controles",
+          role: "Data Analyst / Customer Operations Analyst",
+          company: "Clicket.bo (Compañía Boliviana de Tickets y Controles)",
           period: "Apr 2022 to Nov 2024",
           bullets: [
             "Sales and customer data analysis for the commercial and administrative teams.",
