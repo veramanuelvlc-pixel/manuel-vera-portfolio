@@ -71,7 +71,7 @@ export const content = {
     letter: {
       heading: "Sobre mí",
       paragraphs: [
-        "Soy Manuel Vera, analista de datos de marketing en Cochabamba, Bolivia. Desde noviembre de 2024 trabajo en Engage Media Solutions, donde mi trabajo es que nadie tenga que armar un reporte a mano.",
+        "Soy Manuel Vera, analista de datos de marketing en Cochabamba, Bolivia. Entre noviembre de 2024 y noviembre de 2026 trabajé en Engage Media Solutions (antes BAMC Incubator), donde mi trabajo era que nadie tuviera que armar un reporte a mano.",
         "Automaticé el reporte semanal de Meta Ads con Python, pandas y ReportLab para más de ocho clientes, y el tiempo que se le dedica bajó un 80%. Construí dashboards en Next.js que unen Meta Ads, Klaviyo y Shopify para clientes de legal, fintech y e-commerce.",
         "Para The Founders Law armé un sistema que clasifica y atribuye más de 1.000 leads por semana, cruzando Meta Ads con su CRM en GoHighLevel. Y conecté la API de Claude para que los números lleguen explicados en lenguaje natural.",
         "Antes pasé dos años y medio en la Compañía Boliviana de Tickets y Controles, analizando ventas y clientes con Power BI y Tableau. Estudié Ingeniería Financiera en la Universidad Católica San Pablo.",
@@ -124,23 +124,16 @@ export const content = {
       jobs: [
         {
           role: "Marketing Data Analyst",
-          company: "Engage Media Solutions",
-          period: "Nov 2024 a hoy",
+          company: "Engage Media Solutions (antes BAMC Incubator)",
+          period: "Nov 2024 a nov 2026",
           bullets: [
             "Automaticé reportes semanales de Meta Ads con Python (ReportLab y pandas) para 8+ clientes, reduciendo el tiempo de reporte manual en 80%.",
             "Construí dashboards en Next.js que integran Meta Ads API, Klaviyo y Shopify, con datos en tiempo real para clientes de legal, fintech y e-commerce.",
             "Desarrollé un sistema de clasificación y atribución de leads para The Founders Law que procesa 1.000+ contactos por semana, cruzando Meta Ads con el CRM (GoHighLevel).",
             "Integré la API de Claude para generar insights en lenguaje natural a partir de los datos de campañas.",
             "Diseñé pipelines de atribución que cruzan leads de Meta (formulario, landing, WhatsApp) con registros de CRM y ventas.",
-          ],
-        },
-        {
-          role: "Customer Success / Data Analyst",
-          company: "BAMC Incubator",
-          period: "Nov 2024 a hoy",
-          bullets: [
             "Construí dashboards y reportes automatizados para seguir KPIs y engagement de clientes.",
-            "Apoyo a los equipos de ventas y marketing con reportes y seguimiento.",
+            "Apoyé a los equipos de ventas y marketing con reportes y seguimiento.",
           ],
         },
         {
@@ -220,7 +213,7 @@ export const content = {
     letter: {
       heading: "About me",
       paragraphs: [
-        "I'm Manuel Vera, a marketing data analyst based in Cochabamba, Bolivia. Since November 2024 I've worked at Engage Media Solutions, where my job is making sure nobody builds a report by hand.",
+        "I'm Manuel Vera, a marketing data analyst based in Cochabamba, Bolivia. From November 2024 to November 2026 I worked at Engage Media Solutions (formerly BAMC Incubator), where my job was making sure nobody built a report by hand.",
         "I automated the weekly Meta Ads report with Python, pandas and ReportLab for more than eight clients, and the time it takes dropped by 80%. I built Next.js dashboards that join Meta Ads, Klaviyo and Shopify for clients in legal, fintech and e-commerce.",
         "For The Founders Law I built a system that classifies and attributes more than 1,000 leads a week, matching Meta Ads against their GoHighLevel CRM. And I wired in the Claude API so the numbers arrive explained in plain language.",
         "Before that I spent two and a half years at Compañía Boliviana de Tickets y Controles, analysing sales and customers with Power BI and Tableau. I studied Financial Engineering at Universidad Católica San Pablo.",
@@ -273,23 +266,16 @@ export const content = {
       jobs: [
         {
           role: "Marketing Data Analyst",
-          company: "Engage Media Solutions",
-          period: "Nov 2024 to now",
+          company: "Engage Media Solutions (formerly BAMC Incubator)",
+          period: "Nov 2024 to Nov 2026",
           bullets: [
             "Automated weekly Meta Ads reports with Python (ReportLab and pandas) for 8+ clients, cutting manual reporting time by 80%.",
             "Built Next.js dashboards integrating the Meta Ads API, Klaviyo and Shopify, with real-time data for clients in legal, fintech and e-commerce.",
             "Built a lead classification and attribution system for The Founders Law processing 1,000+ contacts a week, matching Meta Ads against the CRM (GoHighLevel).",
             "Integrated the Claude API to generate natural-language insights from campaign data.",
             "Designed attribution pipelines matching Meta leads (form, landing page, WhatsApp) against CRM and sales records.",
-          ],
-        },
-        {
-          role: "Customer Success / Data Analyst",
-          company: "BAMC Incubator",
-          period: "Nov 2024 to now",
-          bullets: [
             "Built dashboards and automated reports to track client KPIs and engagement.",
-            "Support the sales and marketing teams with reporting and follow-up.",
+            "Supported the sales and marketing teams with reporting and follow-up.",
           ],
         },
         {
