@@ -32,8 +32,8 @@ export const content = {
         "Conecto Meta Ads, Klaviyo y Shopify a dashboards y reportes semanales que se arman solos, con Python, Next.js y la API de Claude.",
       action: "Escríbeme un correo",
       whatsappAction: "Escríbeme por WhatsApp",
+      portraitAlt: "Retrato de Manuel Vera, de brazos cruzados",
       mailSubject: "Hola Manuel, vi tu portafolio",
-      stripe: "Inversión diaria real en Meta Ads, 1 de enero a 31 de marzo de 2024",
     },
     work: {
       heading: "Proyectos",
@@ -42,7 +42,7 @@ export const content = {
     },
     stats: {
       heading: "Lo que ya entregué",
-      photoAlt: "Dashboard de Meta Ads con leads, clicks, alcance e ingresos diarios",
+      photoAlt: "Dashboard de Meta Ads con el costo por lead de cada audiencia, por semana",
       photoCaption: "Dashboard de Meta Ads, uno de los cuatro proyectos del portafolio.",
       a: { figure: "80%", caption: "menos tiempo armando el reporte semanal de Meta Ads." },
       b: { figure: "8+", caption: "clientes con reportes automáticos en Python." },
@@ -174,8 +174,8 @@ export const content = {
         "I connect Meta Ads, Klaviyo and Shopify to dashboards and weekly reports that build themselves, with Python, Next.js and the Claude API.",
       action: "Send me an email",
       whatsappAction: "Message me on WhatsApp",
+      portraitAlt: "Portrait of Manuel Vera with arms crossed",
       mailSubject: "Hi Manuel, I saw your portfolio",
-      stripe: "Real daily Meta Ads spend, January 1 to March 31, 2024",
     },
     work: {
       heading: "Projects",
@@ -184,7 +184,7 @@ export const content = {
     },
     stats: {
       heading: "What I've shipped",
-      photoAlt: "Meta Ads dashboard with leads, clicks, reach and daily revenue",
+      photoAlt: "Meta Ads dashboard with the weekly cost per lead of each audience",
       photoCaption: "Meta Ads dashboard, one of the four portfolio projects.",
       a: { figure: "80%", caption: "less time spent building the weekly Meta Ads report." },
       b: { figure: "8+", caption: "clients on automated Python reporting." },

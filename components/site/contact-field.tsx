@@ -30,12 +30,12 @@ export function ContactField() {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={c.placeholder}
-          className="h-16 w-full bg-[var(--paper)] pl-5 pr-16 text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-2 focus:-outline-offset-2 focus:outline-[var(--ink)]"
+          className="h-16 w-full rounded-md border border-[var(--rule)] bg-[var(--paper)] pl-5 pr-16 text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-2 focus:-outline-offset-2 focus:outline-[var(--ink)]"
         />
         <button
           type="submit"
           aria-label={c.submit}
-          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[var(--ink)] text-[var(--field-ink)] transition-transform duration-150 active:scale-95"
+          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded bg-[var(--ink)] text-[var(--bg)] transition-transform duration-150 active:scale-95"
         >
           <ArrowRight size={20} />
         </button>

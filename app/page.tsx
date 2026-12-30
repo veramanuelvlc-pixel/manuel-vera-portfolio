@@ -2,10 +2,14 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 import { useLocale } from "@/lib/locale-context"
 import { contact } from "@/lib/i18n"
 import { projects, type ProjectSlug } from "@/lib/projects"
-import { DataStripe } from "@/components/site/data-stripe"
+import { Accent } from "@/components/site/accent"
+import { DataWave } from "@/components/site/data-wave"
+import { Portrait } from "@/components/site/portrait"
+import { SiteNav } from "@/components/site/site-nav"
 import { Stage } from "@/components/site/stage"
 import { Pipeline } from "@/components/site/pipeline"
 import { ContactField } from "@/components/site/contact-field"
@@ -15,8 +19,8 @@ import { SkipLink } from "@/components/site/skip-link"
 import metaAdsShot from "@/public/images/work/meta-ads.png"
 
 export default function Home() {
-  const { t, locale, toggle } = useLocale()
-  const [hovered, setHovered] = useState<ProjectSlug | null>(null)
+  const { t, locale } = useLocale()
+  const [active, setActive] = useState<ProjectSlug>(projects[0].slug)
   const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t.hero.mailSubject)}`
 
   return (
@@ -24,162 +28,124 @@ export default function Home() {
       <SkipLink />
       <Reveal />
 
+      <SiteNav />
+
       <main id="main">
-      {/* ── Split stage: the reading column scrolls, the work never leaves ── */}
-      <div className="lg:grid lg:grid-cols-2 lg:gap-3 lg:p-3">
-        <div className="px-3 pt-3 lg:order-2 lg:p-0">
-          <Stage
-            auto
-            active={hovered}
-            className="h-[60svh] min-h-[480px] lg:sticky lg:top-3 lg:h-[calc(100svh-24px)]"
-          />
+      {/* ── Cover: the person and the work, side by side ── */}
+      <section className="mv-studio relative overflow-hidden pb-16 lg:h-[calc(100svh-var(--nav-h))] lg:max-h-[960px] lg:min-h-[600px] lg:pb-0">
+        <DataWave id="wave-hero" className="absolute left-0 top-[min(52vw,300px)] h-[200px] w-full opacity-60 lg:bottom-0 lg:top-auto lg:h-[44%] lg:opacity-90" />
+        <div className="relative mx-auto w-full max-w-[560px] lg:absolute lg:bottom-0 lg:left-[31%] lg:w-[min(50vw,calc(100svh-var(--nav-h)),860px)] lg:max-w-none">
+          <Portrait sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
 
-        <div className="lg:order-1">
-          {/* Hero card */}
-          <header className="relative mx-3 -mt-6 flex flex-col bg-[var(--paper)] lg:m-0 lg:min-h-[calc(100svh-24px)]">
-            <div className="px-[var(--gutter)] pt-[var(--gutter)]">
-              <DataStripe label={t.hero.stripe} height={56} />
-            </div>
-
-            <div className="flex flex-1 flex-col items-center justify-center px-[var(--gutter)] py-14 text-center lg:py-10">
-              <h1
-                translate="no"
-                data-reveal
-                className="text-[clamp(3.25rem,1rem+7.4vw,7.5rem)] leading-[0.92]"
-              >
-                Manuel Vera
-              </h1>
-              <p
-                data-reveal
-                style={{ "--i": 1 } as React.CSSProperties}
-                className="mt-5 max-w-[16ch] text-[length:var(--step-head)] font-semibold leading-[1.02] tracking-[-0.025em] [text-wrap:balance]"
-              >
-                {t.hero.headline}
-              </p>
-              <p data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-6 max-w-[38ch]">
-                {t.hero.sentence}
-              </p>
-              <div data-reveal style={{ "--i": 3 } as React.CSSProperties} className="mt-9 flex flex-wrap justify-center gap-3">
-                <a href={mail} className="mv-btn">
-                  {t.hero.action}
-                </a>
-                <a
-                  href={contact.whatsappWith(t.hero.mailSubject)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mv-btn mv-btn-alt"
-                >
-                  {t.hero.whatsappAction}
-                </a>
-              </div>
-            </div>
-
-            <nav className="flex flex-wrap justify-center gap-x-7 gap-y-2 px-[var(--gutter)] pb-7 text-[length:var(--step-small)] sm:text-base">
-              <a href="#proyectos" className="mv-link">{t.nav.projects}</a>
-              <Link href="/about" className="mv-link">{t.nav.about}</Link>
-              <a href={contact.cv[locale]} download={contact.cvName[locale]} className="mv-link">{t.nav.cv}</a>
-              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="mv-link">LinkedIn</a>
-              <button type="button" onClick={toggle} className="mv-link" lang={locale === "es" ? "en" : "es"}>
-                {locale === "es" ? "English" : "Español"}
-              </button>
-            </nav>
-          </header>
-
-          {/* Work ledger */}
-          <section
-            id="proyectos"
-            aria-labelledby="work-h"
-            className="scroll-mt-6 px-[var(--gutter)] pb-24 pt-24 lg:min-h-[calc(100svh-24px)] lg:pb-16 lg:pt-28"
-            onMouseLeave={() => setHovered(null)}
-          >
-            <div className="mx-auto max-w-[560px]">
-              <h2 id="work-h" data-reveal className="text-[length:var(--step-head)]">
-                {t.work.heading}
-              </h2>
-              <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-4 hidden text-[var(--muted)] lg:block">
-                {t.work.hint}
-              </p>
-              <ul className="mt-10">
-                {projects.map((p, i) => {
-                  const dim = hovered !== null && hovered !== p.slug
-                  return (
-                    <li key={p.slug} data-reveal style={{ "--i": i + 2 } as React.CSSProperties}>
-                      <Link
-                        href={`/projects/${p.slug}`}
-                        onMouseEnter={() => setHovered(p.slug)}
-                        onFocus={() => setHovered(p.slug)}
-                        onBlur={() => setHovered(null)}
-                        className={`grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3.5 transition-colors duration-150 sm:grid-cols-[1.25fr_1fr_auto] ${dim ? "text-[var(--muted)]" : "text-[var(--ink)]"}`}
-                      >
-                        <span className="font-medium">{p.title}</span>
-                        <span className="col-start-1 row-start-2 text-[length:var(--step-small)] text-[var(--muted)] sm:col-start-2 sm:row-start-1 sm:text-base">
-                          {p.kind[locale]}
-                        </span>
-                        <span className="col-start-2 row-start-1 text-right text-[length:var(--step-small)] sm:col-start-3 sm:text-base">
-                          {p.scale[locale]}
-                        </span>
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-              <Link
-                href="/projects"
-                data-reveal
-                style={{ "--i": 8 } as React.CSSProperties}
-                className="mv-link mt-10 inline-block"
-              >
-                {t.work.all}
-              </Link>
-            </div>
-          </section>
+        <div className="relative -mt-5 px-[var(--gutter)] lg:mt-0 lg:flex lg:h-full lg:max-w-[calc(36vw+var(--gutter))] lg:flex-col lg:justify-center lg:pb-[6vh]">
+          <h1 data-reveal>
+            <span translate="no" className="mb-4 block text-[length:var(--step-lead)] font-normal tracking-normal">
+              Manuel Vera
+            </span>
+            <span className="block text-[clamp(2.75rem,1.2rem+4vw,5.5rem)]">
+              <Accent>{t.hero.headline}</Accent>
+            </span>
+          </h1>
+          <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-6 max-w-[36ch] lg:max-w-[min(36ch,27vw)]">
+            {t.hero.sentence}
+          </p>
+          <div data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-8 flex flex-wrap gap-3 lg:max-w-[27vw]">
+            <a href={mail} className="mv-btn">
+              {t.hero.action}
+            </a>
+            <a
+              href={contact.whatsappWith(t.hero.mailSubject)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mv-btn mv-btn-alt"
+            >
+              {t.hero.whatsappAction}
+            </a>
+          </div>
         </div>
-      </div>
 
-      {/* ── Proof: one real dashboard and two figures ── */}
-      <section aria-labelledby="stats-h" className="pt-32 lg:pt-44">
-        <h2 id="stats-h" data-reveal className="px-[var(--gutter)] pb-10 text-[length:var(--step-head)]">
-          {t.stats.heading}
+        <div className="mt-12 px-[var(--gutter)] lg:absolute lg:bottom-[9%] lg:right-[var(--gutter)] lg:mt-0 lg:w-[clamp(300px,27vw,400px)] lg:px-0">
+          <Stage auto compact active={null} className="h-[492px]" />
+        </div>
+      </section>
+
+      {/* ── Work: dim names on the left, the lit one's data on the right ── */}
+      <section id="proyectos" aria-labelledby="work-h" className="scroll-mt-[var(--nav-h)] px-[var(--gutter)] py-24 lg:py-36">
+        <h2 id="work-h" data-reveal className="text-[length:var(--step-head)]">
+          {t.work.heading}
         </h2>
-        <div className="grid lg:grid-cols-3">
-          <figure data-reveal className="bg-[#0a0a0a] lg:col-span-2">
-            <Image
-              src={metaAdsShot}
-              alt={t.stats.photoAlt}
-              sizes="(min-width: 1024px) 66vw, 100vw"
-              className="h-full w-full object-cover object-left-top"
-            />
-            <figcaption className="sr-only">{t.stats.photoCaption}</figcaption>
-          </figure>
-          <div className="grid grid-cols-2 lg:grid-cols-1">
+        <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-3 hidden text-[var(--muted)] lg:block">
+          {t.work.hint}
+        </p>
+        <div className="mt-10 grid gap-16 lg:mt-14 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <ul>
+              {projects.map((p, i) => (
+                <li key={p.slug} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    onMouseEnter={() => setActive(p.slug)}
+                    onFocus={() => setActive(p.slug)}
+                    data-on={active === p.slug}
+                    className="mv-row flex items-end justify-between gap-6 py-6"
+                  >
+                    <span>
+                      <span className="block text-[clamp(1.625rem,1.2rem+1.7vw,2.625rem)] font-light leading-[1.1] tracking-[-0.02em]">{p.title}</span>
+                      <span className="mt-1.5 block text-[length:var(--step-small)]">
+                        {p.kind[locale]}, {p.scale[locale]}
+                      </span>
+                    </span>
+                    <ArrowUpRight size={22} strokeWidth={1.5} aria-hidden className="mb-1 shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/projects" data-reveal className="mv-link mt-10 inline-block">
+              {t.work.all}
+            </Link>
+          </div>
+          <Stage active={active} className="hidden h-[640px] lg:block" />
+        </div>
+      </section>
+
+      {/* ── Proof: cream band, two figures and one real dashboard ── */}
+      <section aria-labelledby="stats-h" className="mv-cream px-[var(--gutter)] py-24 lg:py-32">
+        <h2 id="stats-h" data-reveal className="text-[length:var(--step-head)]">
+          <Accent>{t.stats.heading}</Accent>
+        </h2>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+          <div className="flex flex-col justify-between gap-10">
             {[t.stats.a, t.stats.b].map((s, i) => (
-              <div
-                key={s.figure}
-                data-reveal
-                style={{ "--i": i + 1 } as React.CSSProperties}
-                className={`aspect-square p-7 lg:aspect-auto ${i === 0 ? "bg-[var(--field)] text-[var(--field-ink)]" : "bg-[var(--surface)]"}`}
-              >
-                <p className="text-[clamp(3.25rem,1rem+7.4vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
-                  {s.figure}
-                </p>
-                <p className="mt-3 max-w-[22ch]">{s.caption}</p>
+              <div key={s.figure} data-reveal style={{ "--i": i } as React.CSSProperties} className="border-t border-[var(--rule)] pt-5">
+                <p className="text-[clamp(4.5rem,2rem+7vw,8.5rem)] font-light leading-[0.9] tracking-[-0.04em]">{s.figure}</p>
+                <p className="mt-4 max-w-[26ch]">{s.caption}</p>
               </div>
             ))}
           </div>
+          <figure data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <Image
+              src={metaAdsShot}
+              alt={t.stats.photoAlt}
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="h-auto w-full rounded-lg"
+            />
+            <figcaption className="mt-4 text-[length:var(--step-small)] text-[var(--muted)]">{t.stats.photoCaption}</figcaption>
+          </figure>
         </div>
-        <p data-reveal className="px-[var(--gutter)] pt-4 text-[length:var(--step-small)] text-[var(--muted)]">{t.stats.photoCaption}</p>
       </section>
 
       {/* ── How it works: drag through the stages ── */}
-      <div className="pt-32 lg:pt-44">
+      <div className="pt-24 lg:pt-36">
         <Pipeline />
       </div>
 
       {/* ── Letter ── */}
-      <section aria-labelledby="letter-h" className="px-6 py-40 lg:py-52">
-        <h2 id="letter-h" className="sr-only">{t.letter.heading}</h2>
-        <div className="mx-auto max-w-[540px]">
+      <section aria-labelledby="letter-h" className="grid gap-10 px-[var(--gutter)] py-28 lg:grid-cols-2 lg:gap-16 lg:py-44">
+        <h2 id="letter-h" data-reveal className="self-start text-[length:var(--step-title)] lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
+          <Accent>{t.letter.heading}</Accent>
+        </h2>
+        <div className="max-w-[60ch]">
           {t.letter.paragraphs.map((para, i) => {
             const hl = t.letter.highlight
             const at = para.indexOf(hl)
@@ -190,14 +156,14 @@ export default function Home() {
                 ) : (
                   <>
                     {para.slice(0, at)}
-                    <mark className="bg-[#d6dbb4] px-0.5 text-[var(--ink)]">{hl}</mark>
+                    <mark className="mv-mark">{hl}</mark>
                     {para.slice(at + hl.length)}
                   </>
                 )}
               </p>
             )
           })}
-          <p data-reveal className="mt-10 text-[length:var(--step-lead)] italic">Manuel Vera</p>
+          <p data-reveal className="mt-10 font-[family-name:var(--font-serif-accent)] text-[length:var(--step-lead)] font-light italic">Manuel Vera</p>
           <p data-reveal className="text-[length:var(--step-small)] text-[var(--muted)]">{t.letter.role}</p>
           <Link data-reveal href="/about" className="mv-link mt-8 inline-block">
             {t.letter.more}
@@ -206,16 +172,18 @@ export default function Home() {
       </section>
 
       {/* ── Contact: one field ── */}
-      <section id="contacto" aria-labelledby="contact-h" className="bg-[var(--surface)] px-6 pb-40 pt-44">
-        <div className="mx-auto max-w-[540px]">
-          <h2 id="contact-h" data-reveal className="text-[length:var(--step-lead)] font-medium leading-[1.2] tracking-normal">
-            <span className="block text-[var(--muted)]">{t.contactBlock.promptA}</span>
-            <span className="block">{t.contactBlock.promptB}</span>
+      <section id="contacto" aria-labelledby="contact-h" className="relative scroll-mt-[var(--nav-h)] overflow-hidden px-[var(--gutter)] pb-28 lg:pb-40">
+        <hr className="mv-rule mb-16 lg:mb-24" />
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <h2 id="contact-h" data-reveal className="text-[length:var(--step-head)]">
+            <span className="block"><Accent>{t.contactBlock.promptA}</Accent></span>
+            <span className="mt-4 block text-[length:var(--step-lead)] tracking-normal text-[var(--muted)]">{t.contactBlock.promptB}</span>
           </h2>
-          <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-7">
+          <div>
+          <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <ContactField />
           </div>
-          <dl data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-[72px] grid grid-cols-1 text-base sm:grid-cols-[9rem_1fr] sm:gap-x-6 sm:gap-y-3 [&>dt:not(:first-child)]:mt-5 sm:[&>dt:not(:first-child)]:mt-0">
+          <dl data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-14 grid grid-cols-1 text-base sm:grid-cols-[9rem_1fr] sm:gap-x-6 sm:gap-y-3 [&>dt:not(:first-child)]:mt-5 sm:[&>dt:not(:first-child)]:mt-0">
             <dt className="text-[var(--muted)]">{t.contactBlock.email}</dt>
             <dd><a href={`mailto:${contact.email}`} className="mv-link">{contact.email}</a></dd>
             <dt className="text-[var(--muted)]">{t.contactBlock.whatsapp}</dt>
@@ -225,6 +193,7 @@ export default function Home() {
             <dt className="text-[var(--muted)]">{t.contactBlock.languages}</dt>
             <dd>{t.contactBlock.languagesValue}</dd>
           </dl>
+          </div>
         </div>
       </section>
 

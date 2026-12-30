@@ -1,4 +1,4 @@
-import { Inter, JetBrains_Mono, Zilla_Slab } from "next/font/google"
+import { Inter, JetBrains_Mono, Source_Serif_4, Urbanist } from "next/font/google"
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -10,11 +10,15 @@ export const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 })
 
-// The marketing pages (home, about, projects index) are set entirely in Zilla
-// Slab; the dashboards keep Inter. Scoped via the `.mv` root class.
-export const zilla = Zilla_Slab({
+// The marketing pages (home, about, projects index) are set in a light Urbanist,
+// with one word per heading in Source Serif italic; the dashboards keep Inter.
+export const urbanist = Urbanist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-zilla",
+  variable: "--font-urbanist",
+})
+
+export const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: "italic",
+  variable: "--font-serif-accent",
 })

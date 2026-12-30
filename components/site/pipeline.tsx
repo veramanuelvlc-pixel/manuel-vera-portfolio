@@ -2,7 +2,8 @@
 import { useState } from "react"
 import metaAds from "@/public/data/meta_ads.json"
 import { useLocale } from "@/lib/locale-context"
-import { fmt } from "./project-fragment"
+import { Accent } from "./accent"
+import { fmt } from "@/lib/format"
 
 const ACCENT = "#00C4B0"
 
@@ -126,13 +127,16 @@ export function Pipeline() {
   const current = p.stages[stage]
 
   return (
-    <section aria-labelledby="pipeline-h" className="grid grid-cols-1 lg:min-h-[88svh] lg:grid-cols-2">
-      <h2 id="pipeline-h" className="sr-only">
-        {p.heading}
+    <section aria-labelledby="pipeline-h" className="px-[var(--gutter)]">
+      <h2 id="pipeline-h" data-reveal className="text-[length:var(--step-head)]">
+        <Accent>{p.heading}</Accent>
       </h2>
+      <hr className="mv-rule mt-6" />
+
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:min-h-[520px] lg:grid-cols-2 lg:gap-16">
 
       {/* Fragment field */}
-      <div className="flex min-h-[46svh] min-w-0 items-center justify-center bg-[#121410] px-[var(--gutter)] py-12 lg:order-2 lg:min-h-0">
+      <div className="flex min-h-[360px] min-w-0 items-center justify-center rounded-lg border border-[var(--rule)] bg-[var(--stage)] px-[clamp(16px,2.6vw,40px)] py-12 lg:order-2 lg:min-h-0">
         <div data-ui data-reveal style={{ "--i": 1 } as React.CSSProperties} className="w-full min-w-0 max-w-[520px] font-[family-name:var(--font-inter)]">
           <div key={stage} className="mv-fade">
             <Fragment stage={stage} />
@@ -141,13 +145,13 @@ export function Pipeline() {
       </div>
 
       {/* Clause field + slider */}
-      <div className="flex flex-col justify-between gap-12 bg-[var(--surface)] px-[var(--gutter)] py-14 lg:order-1 lg:py-20">
+      <div className="flex flex-col justify-between gap-12 lg:order-1 lg:py-4">
         <p
           key={stage}
           aria-live="polite"
-          className="mv-fade max-w-[14ch] text-[clamp(2.25rem,1rem+4.6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.025em]"
+          className="mv-fade max-w-[14ch] text-[length:var(--step-head)] font-light leading-[1.08] tracking-[-0.02em]"
         >
-          {current.clause}
+          <Accent>{current.clause}</Accent>
         </p>
 
         <div data-reveal style={{ "--i": 2 } as React.CSSProperties}>
@@ -155,10 +159,10 @@ export function Pipeline() {
             {p.label}
           </label>
           <div className="relative">
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 bg-[#c9c7bf]" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[var(--rule)]" />
           <span
             aria-hidden
-            className="pointer-events-none absolute left-0 top-1/2 h-2 -translate-y-1/2 bg-[var(--ink)] transition-[width] duration-200"
+            className="pointer-events-none absolute left-0 top-1/2 h-0.5 -translate-y-1/2 bg-[image:var(--grad)] transition-[width] duration-200"
             style={{ width: `${(stage / (p.stages.length - 1)) * 100}%` }}
           />
           <input
@@ -188,6 +192,7 @@ export function Pipeline() {
             ))}
           </ol>
         </div>
+      </div>
       </div>
     </section>
   )

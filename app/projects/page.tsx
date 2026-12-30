@@ -34,14 +34,14 @@ export default function Projects() {
       <Reveal />
       <SiteNav current="projects" />
 
-      <div className="lg:grid lg:grid-cols-2 lg:gap-3 lg:px-3">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:pr-[var(--gutter)]">
         <div className="hidden lg:order-2 lg:block">
-          <Stage active={active} className="sticky top-3 h-[calc(100svh-24px)]" />
+          <Stage active={active} className="sticky top-[calc(var(--nav-h)+20px)] my-5 h-[calc(100svh-var(--nav-h)-40px)]" />
         </div>
 
         <main id="main" className="px-[var(--gutter)] lg:order-1">
           <div className="max-w-[46ch] pb-20 pt-16 lg:pb-32 lg:pt-24">
-            <h1 data-reveal className="text-[clamp(3.25rem,1rem+7.4vw,7.5rem)] leading-[0.92]">
+            <h1 data-reveal className="text-[length:var(--step-title)]">
               {pp.title}
             </h1>
             <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-8 text-[length:var(--step-lead)] leading-[1.4]">
@@ -54,7 +54,7 @@ export default function Projects() {
               key={p.slug}
               id={p.slug}
               data-project
-              className="max-w-[46ch] pb-28 lg:flex lg:min-h-[80svh] lg:flex-col lg:justify-center lg:pb-0"
+              className="max-w-[46ch] scroll-mt-[var(--nav-h)] pb-28 lg:flex lg:min-h-[80svh] lg:flex-col lg:justify-center lg:pb-0"
             >
               <h2 data-reveal className="text-[length:var(--step-head)]">
                 {p.title}
@@ -62,7 +62,7 @@ export default function Projects() {
               <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-3 text-[var(--muted)]">
                 {p.kind[locale]}, {p.scale[locale]}
               </p>
-              <p data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-8 text-[length:var(--step-lead)] font-medium leading-[1.3]">
+              <p data-reveal style={{ "--i": 2 } as React.CSSProperties} className="mt-8 text-[length:var(--step-lead)] leading-[1.3]">
                 {p.question[locale]}
               </p>
               <p data-reveal style={{ "--i": 3 } as React.CSSProperties} className="mt-5">
@@ -73,7 +73,7 @@ export default function Projects() {
               </p>
 
               {/* Phone: the fragment sits in the flow instead of the fixed half */}
-              <div className="mt-8 flex justify-center bg-[#121410] px-4 py-6 lg:hidden">
+              <div className="mt-8 flex justify-center rounded-lg border border-[var(--rule)] bg-[var(--stage)] px-4 py-6 lg:hidden">
                 <ProjectFragment slug={p.slug} title={p.title} locale={locale} />
               </div>
 

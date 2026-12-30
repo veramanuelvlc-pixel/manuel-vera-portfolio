@@ -79,19 +79,22 @@
       "room_type": "Entire home/apt",
       "listings": 1373,
       "avg_price": 115.0,
-      "occupancy": 73.7
+      "occupancy": 73.7,
+      "est_revenue": 3478240.0
     },
     {
       "room_type": "Private room",
       "listings": 697,
       "avg_price": 63.0,
-      "occupancy": 69.7
+      "occupancy": 69.7,
+      "est_revenue": 909800.0
     },
     {
       "room_type": "Shared room",
       "listings": 130,
       "avg_price": 34.0,
-      "occupancy": 65.1
+      "occupancy": 65.1,
+      "est_revenue": 85676.0
     }
   ],
   "scatter": [

@@ -2,6 +2,7 @@ import metaAds from "@/public/data/meta_ads.json"
 import ecommerce from "@/public/data/ecommerce.json"
 import email from "@/public/data/email.json"
 import realEstate from "@/public/data/real_estate.json"
+import { fmt } from "@/lib/format"
 import type { Locale } from "@/lib/i18n"
 import type { ProjectSlug } from "@/lib/projects"
 
@@ -12,21 +13,6 @@ import type { ProjectSlug } from "@/lib/projects"
  */
 
 const ACCENT = "#00C4B0"
-
-export function fmt(locale: Locale) {
-  // en-US output is identical in Node and browsers; Spanish swaps separators.
-  const swap = (str: string) => (locale === "es" ? str.replace(/[.,]/g, (c) => (c === "," ? "." : ",")) : str)
-  const num = (v: number, d = 0) =>
-    swap(v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }))
-  const sym = (cur: "USD" | "EUR") => (cur === "EUR" ? "€" : "$")
-  return {
-    n: (v: number, d = 0) => num(v, d),
-    money: (v: number, cur: "USD" | "EUR" = "USD", d = 0) => sym(cur) + num(v, d),
-    compact: (v: number, cur: "USD" | "EUR" = "USD") =>
-      sym(cur) + (v >= 1e6 ? num(v / 1e6, 1) + "M" : num(v / 1e3, 0) + "K"),
-    pct: (v: number) => num(v, 1) + "%",
-  }
-}
 
 function Kpis({ items }: { items: { label: string; value: string }[] }) {
   return (
@@ -71,6 +57,9 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 function MetaAds({ locale }: { locale: Locale }) {
   const f = fmt(locale)
   const t = metaAds.totals
+  // Rates belong to the campaign that earns them, not to blended spend.
+  const leads = metaAds.by_campaign.find((c) => c.leads > 0)!
+  const sales = metaAds.by_campaign.find((c) => c.purchases > 0)!
   const es = locale === "es"
   const rev = metaAds.by_day.map((d) => d.revenue)
   const best = rev.indexOf(Math.max(...rev))
@@ -80,8 +69,8 @@ function MetaAds({ locale }: { locale: Locale }) {
         items={[
           { label: es ? "Inversión" : "Spend", value: f.money(t.spend) },
           { label: "Leads", value: f.n(t.leads) },
-          { label: "CPL", value: f.money(t.cpl, "USD", 2) },
-          { label: "ROAS", value: f.n(t.roas, 2) + "×" },
+          { label: "CPL", value: f.money(leads.cpl, "USD", 2) },
+          { label: "ROAS", value: f.n(sales.roas, 2) + "×" },
         ]}
       />
       <Panel title={es ? "Ingresos por día, ene a mar 2024" : "Revenue by day, Jan to Mar 2024"}>
@@ -184,7 +173,10 @@ function RealEstate({ locale }: { locale: Locale }) {
   const f = fmt(locale)
   const t = realEstate.totals
   const es = locale === "es"
-  const max = Math.max(...realEstate.by_neighborhood.map((n) => n.est_revenue))
+  // The question is about a listing, so areas rank by income per listing, not by total.
+  const areas = realEstate.by_neighborhood
+    .map((n) => ({ name: n.neighborhood, income: n.est_revenue / n.listings }))
+    .sort((x, y) => y.income - x.income)
   return (
     <>
       <Kpis
@@ -195,16 +187,16 @@ function RealEstate({ locale }: { locale: Locale }) {
           { label: es ? "Revenue/mes" : "Revenue/mo", value: f.compact(t.est_monthly_revenue, "EUR") },
         ]}
       />
-      <Panel title={es ? "Revenue estimado por barrio" : "Estimated revenue by area"}>
+      <Panel title={es ? "Ingreso mensual por anuncio" : "Monthly income per listing"}>
         <div className="space-y-1.5">
-          {realEstate.by_neighborhood.map((n, i) => (
-            <div key={n.neighborhood} className="flex items-center gap-3 text-[13px]">
-              <span className="w-24 shrink-0 text-white/70">{n.neighborhood}</span>
+          {areas.map((n, i) => (
+            <div key={n.name} className="flex items-center gap-3 text-[13px]">
+              <span className="w-24 shrink-0 text-white/70">{n.name}</span>
               <span
                 className="h-2.5 rounded-sm"
-                style={{ width: `${(n.est_revenue / max) * 62}%`, backgroundColor: i === 0 ? "#F59E0B" : "rgba(245,158,11,0.4)" }}
+                style={{ width: `${(n.income / areas[0].income) * 62}%`, backgroundColor: i === 0 ? ACCENT : "rgba(255,255,255,0.32)" }}
               />
-              <span className="ml-auto text-white">{f.compact(n.est_revenue, "EUR")}</span>
+              <span className="ml-auto text-white">{f.money(n.income, "EUR")}</span>
             </div>
           ))}
         </div>

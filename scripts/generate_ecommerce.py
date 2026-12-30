@@ -118,6 +118,11 @@ by_category = df.groupby("category").agg(
 by_category["revenue"] = by_category["revenue"].round(2)
 by_category["aov"] = (by_category["revenue"] / by_category["orders"]).round(2)
 
+# ---- By month and category (which category carries each month) ----
+by_month_category = df.groupby(["month", "category"]).agg(
+    revenue=("revenue", "sum"),
+).reset_index().round(2)
+
 # ---- Top products ----
 top_products = df.groupby(["product", "category"]).agg(
     revenue=("revenue", "sum"),
@@ -169,6 +174,7 @@ output = {
     "totals": totals,
     "by_month": by_month.to_dict(orient="records"),
     "by_category": by_category.to_dict(orient="records"),
+    "by_month_category": by_month_category.to_dict(orient="records"),
     "top_products": top_products.to_dict(orient="records"),
     "funnel": funnel,
     "ltv_by_cohort": ltv_by_cohort.to_dict(orient="records"),

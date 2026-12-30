@@ -124,6 +124,16 @@ by_adset = df.groupby(["adset_id", "adset_name", "campaign_name"]).agg(
 by_adset["cpl"] = (by_adset["spend"] / by_adset["leads"].replace(0, float("nan"))).round(2)
 by_adset["ctr"] = (by_adset["clicks"] / by_adset["impressions"] * 100).round(4)
 
+# 91 days from a Monday: 13 full weeks. Kept per ad set so CPL and ROAS can be
+# read on the campaign they belong to instead of on blended spend.
+df["week"] = pd.to_datetime(df["date"]).dt.to_period("W").dt.start_time.dt.strftime("%Y-%m-%d")
+by_week_adset = df.groupby(["week", "adset_id"]).agg(
+    spend=("spend", "sum"),
+    leads=("leads", "sum"),
+    purchases=("purchases", "sum"),
+    revenue=("revenue", "sum"),
+).reset_index().round(2)
+
 totals = {
     "spend": round(df["spend"].sum(), 2),
     "impressions": int(df["impressions"].sum()),
@@ -142,6 +152,7 @@ output = {
     "by_day": summary_by_day.fillna(0).to_dict(orient="records"),
     "by_campaign": by_campaign.fillna(0).to_dict(orient="records"),
     "by_adset": by_adset.fillna(0).to_dict(orient="records"),
+    "by_week_adset": by_week_adset.to_dict(orient="records"),
 }
 
 with open("public/data/meta_ads.json", "w") as f:

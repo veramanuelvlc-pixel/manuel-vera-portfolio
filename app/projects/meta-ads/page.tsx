@@ -1,118 +1,120 @@
 "use client"
-import { useEffect, useMemo, useState } from "react"
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from "recharts"
-import type { TooltipContentProps } from "recharts"
-import {
-  Globe,
-  Activity,
-  Target,
-  MousePointerClick,
-  BarChart3,
-  ArrowUp,
-  ArrowDown,
-} from "lucide-react"
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import metaAds from "@/public/data/meta_ads.json"
 import { useLocale } from "@/lib/locale-context"
-import { ThemeProvider, useTheme } from "@/lib/theme-context"
-import { DashTopNav } from "@/components/dashboard/dash-top-nav"
-import { MetaAdsKpiCards } from "@/components/meta-ads-kpi-cards"
-
-type Day = { date: string; spend: number; impressions: number; clicks: number; leads: number; revenue: number; ctr: number }
-type Campaign = { campaign_name: string; spend: number }
-type MetaAds = {
-  totals: { spend: number; impressions: number; clicks: number; leads: number; revenue: number; ctr: number; date_range: { start: string; end: string } }
-  by_day: Day[]
-  by_campaign: Campaign[]
-}
-
-const ACCENT = "#00C4B0"
+import { fmt } from "@/lib/format"
+import { ThemeProvider } from "@/lib/theme-context"
+import { AXIS, ChartCard, ChartRow, ChartTooltip, DashPage, DataTable, ShareCard, StatStrip } from "@/components/dashboard/dash-kit"
 
 const labels = {
   es: {
     back: "Proyectos",
-    loading: "Cargando…",
-    kpis: { leads: "Leads", clicks: "Clicks", reach: "Alcance total", ctr: "Engagement medio" },
-    sinceLast: "vs mes anterior",
-    today: "Hoy",
-    revenue: "Ingresos",
-    todayLbl: "Hoy",
-    yesterday: "Ayer",
-    budget: "Presupuesto de hoy",
-    usedToday: "Usado hoy",
-    allowance: "Límite diario",
-    used: "usado",
-    peak: "Mejor día",
-    peakSub: (d: string, p: string) => `${d} concentra ~${p}% de los leads`,
+    context: "Meta Ads, 1 de enero a 31 de marzo de 2024. Datos de muestra.",
+    title: (a: string) => `${a} trae el lead más barato`,
+    summary: (best: string, other: string, rival: string, won: number, total: number) =>
+      `Cada lead cuesta ${best}, contra ${other} de ${rival}. La diferencia es corta: tuvo el costo más bajo en ${won} de ${total} semanas.`,
+    stats: {
+      cpl: ["Costo por lead", "Campaña de leads"],
+      leads: ["Leads", "Campaña de leads"],
+      roas: ["ROAS", "Campaña de compra directa"],
+      spend: ["Inversión", "Las tres campañas"],
+    },
+    change: "Cambio: últimas 4 semanas vs las 4 anteriores",
+    chart: "Costo por lead, por semana",
+    chartAlt: (a: string, b: string) => `Costo por lead semanal de ${a} y ${b} durante trece semanas`,
+    weekOf: "Semana del",
+    split: "En qué se fue la inversión",
+    noResult: (v: string) => `La campaña de tráfico gastó ${v} y no registra leads ni ventas. Es la primera a revisar.`,
+    table: "Campañas y audiencias",
+    tableHint: "Dentro de cada campaña, de menor a mayor costo por resultado.",
+    cols: ["Campaña y audiencia", "Inversión", "CTR", "Resultados", "Costo por resultado", "ROAS"],
+    results: { leads: "leads", purchases: "compras", clicks: "clics" },
+    cheapest: "Lead más barato",
   },
   en: {
     back: "Projects",
-    loading: "Loading…",
-    kpis: { leads: "Leads", clicks: "Clicks", reach: "Total reach", ctr: "Avg. engagement" },
-    sinceLast: "since last month",
-    today: "Today",
-    revenue: "Revenue",
-    todayLbl: "Today",
-    yesterday: "Yesterday",
-    budget: "Today's budget",
-    usedToday: "Used today",
-    allowance: "Daily allowance",
-    used: "used",
-    peak: "Best day",
-    peakSub: (d: string, p: string) => `${d} drives ~${p}% of leads`,
+    context: "Meta Ads, January 1 to March 31, 2024. Sample data.",
+    title: (a: string) => `${a} brings the cheapest lead`,
+    summary: (best: string, other: string, rival: string, won: number, total: number) =>
+      `Each lead costs ${best}, against ${other} for ${rival}. The gap is narrow: it had the lower cost in ${won} of ${total} weeks.`,
+    stats: {
+      cpl: ["Cost per lead", "Lead campaign"],
+      leads: ["Leads", "Lead campaign"],
+      roas: ["ROAS", "Direct purchase campaign"],
+      spend: ["Spend", "All three campaigns"],
+    },
+    change: "Change: last 4 weeks vs the previous 4",
+    chart: "Cost per lead by week",
+    chartAlt: (a: string, b: string) => `Weekly cost per lead for ${a} and ${b} over thirteen weeks`,
+    weekOf: "Week of",
+    split: "Where the spend went",
+    noResult: (v: string) => `The traffic campaign spent ${v} with no recorded leads or sales. It is the first one to review.`,
+    table: "Campaigns and audiences",
+    tableHint: "Within each campaign, from lowest to highest cost per result.",
+    cols: ["Campaign and audience", "Spend", "CTR", "Results", "Cost per result", "ROAS"],
+    results: { leads: "leads", purchases: "purchases", clicks: "clicks" },
+    cheapest: "Cheapest lead",
   },
 }
 
-const nf = new Intl.NumberFormat("en-US")
-const cf = (n: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(n)
-const cf2 = (n: number) => "$" + new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
-const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n)
-const pctSigned = (n: number) => (n >= 0 ? "+" : "") + n.toFixed(1) + "%"
-
-type ChartPalette = {
-  tick: string
-  axisLine: string
-  cursor: string
-  barTop: string
-  barBottom: string
-  budgetTop: string
-  budgetBottom: string
-  nonPeak: string
-  tipBg: string
-  tipBorder: string
-  tipText: string
-  tipLabel: string
+/** Display names; the export's own names carry prefixes and no accents. */
+const NAMES: Record<string, { es: string; en: string }> = {
+  camp_001: { es: "Leads, formulario de contacto", en: "Leads, contact form" },
+  camp_002: { es: "Tráfico, artículos del blog", en: "Traffic, blog posts" },
+  camp_003: { es: "Conversión, compra directa", en: "Conversion, direct purchase" },
+  adset_001: { es: "Interés Legal 25-45", en: "Legal Interest 25-45" },
+  adset_002: { es: "Lookalike Clientes", en: "Customer Lookalike" },
+  adset_003: { es: "Visitantes de la web", en: "Website visitors" },
+  adset_004: { es: "Compradores previos", en: "Past buyers" },
+  adset_005: { es: "Interés en el producto", en: "Product interest" },
 }
 
-function RevenueTooltip({ active, payload, label, c }: Partial<TooltipContentProps<number, string>> & { c: ChartPalette }) {
-  if (!active || !payload?.length) return null
-  return (
-    <div className="rounded-lg px-3 py-2 shadow-lg" style={{ backgroundColor: c.tipBg, border: `1px solid ${c.tipBorder}` }}>
-      <p className="text-[11px] mb-0.5" style={{ color: c.tipLabel }}>{label}</p>
-      <p className="text-sm font-medium tabular-nums" style={{ color: c.tipText }}>{cf2(payload[0].value as number)}</p>
-    </div>
-  )
+// ── Figures. Each rate is read on the campaign it belongs to, never on blended spend.
+type Adset = (typeof metaAds.by_adset)[number]
+type ResultKey = "leads" | "purchases" | "clicks"
+
+const adsetsOf = (campaignName: string) => metaAds.by_adset.filter((a) => a.campaign_name === campaignName)
+const resultKey = (r: { leads: number; purchases: number }): ResultKey =>
+  r.leads > 0 ? "leads" : r.purchases > 0 ? "purchases" : "clicks"
+const costPerResult = (r: { spend: number; leads: number; purchases: number; clicks: number }) => r.spend / r[resultKey(r)]
+const byCost = (a: Adset, b: Adset) => costPerResult(a) - costPerResult(b)
+
+const leadCampaign = metaAds.by_campaign.find((c) => c.leads > 0)!
+const salesCampaign = metaAds.by_campaign.find((c) => c.purchases > 0)!
+const trafficCampaign = metaAds.by_campaign.find((c) => c.leads === 0 && c.purchases === 0)!
+const [best, rival] = adsetsOf(leadCampaign.campaign_name).sort(byCost)
+
+const weeks = [...new Set(metaAds.by_week_adset.map((w) => w.week))].sort()
+const cplIn = (week: string, adsetId: string) => {
+  const w = metaAds.by_week_adset.find((x) => x.week === week && x.adset_id === adsetId)!
+  return w.spend / w.leads
+}
+const weekly = weeks.map((week) => ({ week, best: cplIn(week, best.adset_id), rival: cplIn(week, rival.adset_id) }))
+const weeksWon = weekly.filter((w) => w.best < w.rival).length
+
+/** Sums some ad sets over a run of weeks. */
+function sum(from: number, to: number | undefined, adsets: Adset[]) {
+  const span = new Set(weeks.slice(from, to))
+  const ids = new Set(adsets.map((a) => a.adset_id))
+  return metaAds.by_week_adset
+    .filter((w) => span.has(w.week) && ids.has(w.adset_id))
+    .reduce((t, w) => ({ spend: t.spend + w.spend, leads: t.leads + w.leads, revenue: t.revenue + w.revenue }), { spend: 0, leads: 0, revenue: 0 })
+}
+type Sum = ReturnType<typeof sum>
+function change(adsets: Adset[], read: (s: Sum) => number) {
+  const before = read(sum(-8, -4, adsets))
+  return (read(sum(-4, undefined, adsets)) / before - 1) * 100
+}
+const leadSets = adsetsOf(leadCampaign.campaign_name)
+const salesSets = adsetsOf(salesCampaign.campaign_name)
+const changes = {
+  cpl: change(leadSets, (s) => s.spend / s.leads),
+  leads: change(leadSets, (s) => s.leads),
+  roas: change(salesSets, (s) => s.revenue / s.spend),
+  spend: change(metaAds.by_adset, (s) => s.spend),
 }
 
-const DARK_VARS: React.CSSProperties = {
-  "--bg": "#0a0a0a",
-  "--panel": "#121212",
-  "--line": "rgba(255,255,255,0.06)",
-  "--txt": "#ffffff",
-  "--txt2": "rgba(255,255,255,0.70)",
-  "--txt3": "rgba(255,255,255,0.45)",
-  "--txt4": "rgba(255,255,255,0.30)",
-  "--track": "rgba(255,255,255,0.06)",
-} as React.CSSProperties
-
-const LIGHT_VARS: React.CSSProperties = {
-  "--bg": "#F6F7F9",
-  "--panel": "#ffffff",
-  "--line": "rgba(17,24,39,0.09)",
-  "--txt": "#15161c",
-  "--txt2": "#41444f",
-  "--txt3": "#6b7280",
-  "--txt4": "#9aa1ad",
-  "--track": "rgba(17,24,39,0.07)",
-} as React.CSSProperties
+const campaignsBySpend = [...metaAds.by_campaign].sort((a, b) => b.spend - a.spend)
 
 export default function MetaAdsDashboard() {
   return (
@@ -124,200 +126,100 @@ export default function MetaAdsDashboard() {
 
 function MetaAdsInner() {
   const { locale } = useLocale()
-  const { theme } = useTheme()
-  const dark = theme === "dark"
   const m = labels[locale]
-  const [data, setData] = useState<MetaAds | null>(null)
+  const f = fmt(locale)
+  const usd2 = (v: number) => f.money(v, "USD", 2)
+  const name = (id: string) => NAMES[id][locale]
+  const signed = (v: number) => (v >= 0 ? "+" : "−") + f.pct(Math.abs(v))
+  // Under 1% either way is noise, so it stays neutral.
+  const tone = (v: number, lowerIsBetter = false) =>
+    Math.abs(v) < 1 ? undefined : v < 0 === lowerIsBetter ? "text-[var(--good)]" : "text-[var(--bad)]"
 
-  useEffect(() => {
-    fetch("/data/meta_ads.json")
-      .then((r) => r.json())
-      .then(setData)
-      .catch(() => {})
-  }, [])
-
-  const c: ChartPalette = dark
-    ? {
-        tick: "rgba(255,255,255,0.30)",
-        axisLine: "rgba(255,255,255,0.08)",
-        cursor: "rgba(255,255,255,0.03)",
-        barTop: "#b5b5b5",
-        barBottom: "#1c1c1c",
-        budgetTop: "#565656",
-        budgetBottom: "#2a2a2a",
-        nonPeak: "rgba(255,255,255,0.18)",
-        tipBg: "#1a1a1a",
-        tipBorder: "rgba(255,255,255,0.1)",
-        tipText: "#ffffff",
-        tipLabel: "rgba(255,255,255,0.4)",
-      }
-    : {
-        tick: "#9aa1ad",
-        axisLine: "rgba(17,24,39,0.12)",
-        cursor: "rgba(17,24,39,0.04)",
-        barTop: "#6b7280",
-        barBottom: "#dfe2e7",
-        budgetTop: "#94a3b8",
-        budgetBottom: "#cbd5e1",
-        nonPeak: "rgba(17,24,39,0.12)",
-        tipBg: "#ffffff",
-        tipBorder: "rgba(17,24,39,0.1)",
-        tipText: "#15161c",
-        tipLabel: "#6b7280",
-      }
-
-  const d = useMemo(() => {
-    if (!data) return null
-    const byMonth = new Map<string, { leads: number; clicks: number; impressions: number }>()
-    for (const day of data.by_day) {
-      const k = day.date.slice(0, 7)
-      const cur = byMonth.get(k) ?? { leads: 0, clicks: 0, impressions: 0 }
-      cur.leads += day.leads
-      cur.clicks += day.clicks
-      cur.impressions += day.impressions
-      byMonth.set(k, cur)
-    }
-    const months = [...byMonth.keys()].sort()
-    const L = byMonth.get(months[months.length - 1])!
-    const P = months.length > 1 ? byMonth.get(months[months.length - 2])! : null
-    const mom = (cur: number, prv?: number) => (prv && prv > 0 ? ((cur - prv) / prv) * 100 : 0)
-    const ctrOf = (x: { clicks: number; impressions: number } | null) => (x && x.impressions > 0 ? (x.clicks / x.impressions) * 100 : 0)
-
-    const days = data.by_day
-    const last = days[days.length - 1]
-    const prev = days[days.length - 2]
-    const revToday = last.revenue
-    const revYest = prev.revenue
-    const revDelta = revYest > 0 ? ((revToday - revYest) / revYest) * 100 : 0
-    const revBars = days.slice(-24).map((x) => ({ date: x.date.slice(5), revenue: Math.round(x.revenue) }))
-
-    const avgSpend = data.totals.spend / days.length
-    const allowance = Math.ceil((avgSpend * 1.25) / 50) * 50
-    const usedToday = last.spend
-    const usedPct = Math.min(100, Math.round((usedToday / allowance) * 100))
-
-    const wdNames = locale === "es" ? ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    const wd = Array.from({ length: 7 }, (_, i) => ({ day: wdNames[i], leads: 0 }))
-    let totalLeads = 0
-    for (const day of days) {
-      const wi = new Date(day.date + "T00:00:00Z").getUTCDay()
-      wd[wi].leads += day.leads
-      totalLeads += day.leads
-    }
-    const peak = wd.reduce((a, b) => (b.leads > a.leads ? b : a), wd[0])
-    const peakShare = totalLeads > 0 ? ((peak.leads / totalLeads) * 100).toFixed(0) : "0"
-    const wdChart = [1, 2, 3, 4, 5, 6, 0].map((i) => wd[i])
-
-    return {
-      kpis: [
-        { key: "leads", Icon: Target, label: m.kpis.leads, value: nf.format(data.totals.leads), delta: mom(L.leads, P?.leads) },
-        { key: "clicks", Icon: MousePointerClick, label: m.kpis.clicks, value: nf.format(data.totals.clicks), delta: mom(L.clicks, P?.clicks) },
-        { key: "reach", Icon: Globe, label: m.kpis.reach, value: compact(data.totals.impressions), delta: mom(L.impressions, P?.impressions) },
-        { key: "ctr", Icon: Activity, label: m.kpis.ctr, value: data.totals.ctr.toFixed(2) + "%", delta: mom(ctrOf(L), ctrOf(P)) },
-      ],
-      revToday, revYest, revDelta, revBars,
-      allowance, usedToday, usedPct,
-      wdChart, peak, peakShare,
-    }
-  }, [data, locale, m])
+  const stat = (key: keyof typeof changes, value: string, tone?: string) => {
+    const [label, scope] = m.stats[key]
+    return { key, label, scope, value, note: signed(changes[key]), tone }
+  }
 
   return (
-    <div
-      className="min-h-screen bg-[var(--bg)] text-[var(--txt)]"
-      style={{ ...(dark ? DARK_VARS : LIGHT_VARS), fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" }}
+    <DashPage
+      back={m.back}
+      context={m.context}
+      title={m.title(name(best.adset_id))}
+      summary={m.summary(usd2(best.cpl), usd2(rival.cpl), name(rival.adset_id), weeksWon, weeks.length)}
     >
-      <DashTopNav backLabel={m.back} />
+      <StatStrip
+        items={[
+          stat("cpl", usd2(leadCampaign.cpl), tone(changes.cpl, true)),
+          stat("leads", f.n(leadCampaign.leads), tone(changes.leads)),
+          stat("roas", f.n(salesCampaign.roas, 2) + "×", tone(changes.roas)),
+          // More spend is neither good nor bad by itself.
+          stat("spend", f.money(metaAds.totals.spend)),
+        ]}
+        caption={m.change}
+      />
 
-      <div className="mx-auto w-full max-w-7xl p-6">
-        {!d && <p className="text-[var(--txt4)] text-sm py-20 text-center">{m.loading}</p>}
+      <ChartRow>
+        <ChartCard
+          title={m.chart}
+          alt={m.chartAlt(name(best.adset_id), name(rival.adset_id))}
+          legend={[{ label: name(best.adset_id), accent: true }, { label: name(rival.adset_id) }]}
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={weekly} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+              <CartesianGrid vertical={false} stroke="var(--grid)" />
+              <XAxis dataKey="week" tickFormatter={f.day} {...AXIS} tickMargin={10} interval="equidistantPreserveStart" minTickGap={28} />
+              <YAxis domain={[4, 8]} ticks={[4, 5, 6, 7, 8]} tickFormatter={(v: number) => f.money(v)} {...AXIS} width={32} />
+              <Tooltip
+                cursor={{ stroke: "var(--txt3)", strokeWidth: 1 }}
+                content={({ active, payload, label }) => (
+                  <ChartTooltip active={active} payload={payload as never} label={label ? `${m.weekOf} ${f.day(String(label))}` : ""} format={usd2} />
+                )}
+              />
+              <Line dataKey="rival" name={name(rival.adset_id)} type="monotone" stroke="var(--quiet)" strokeWidth={1.5} dot={false} isAnimationActive={false} />
+              <Line dataKey="best" name={name(best.adset_id)} type="monotone" stroke="var(--accent-dash)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </ChartCard>
 
-        {d && (
-          <>
-            {/* KPI cards */}
-            <MetaAdsKpiCards kpis={d.kpis.map((k) => ({ ...k, deltaLabel: m.sinceLast }))} />
+        <ShareCard
+          title={m.split}
+          items={campaignsBySpend.map((camp) => {
+            const share = (camp.spend / metaAds.totals.spend) * 100
+            return { key: camp.campaign_id, label: name(camp.campaign_id), left: f.money(camp.spend), right: f.pct(share), share }
+          })}
+          note={m.noResult(f.money(trafficCampaign.spend))}
+        />
+      </ChartRow>
 
-            {/* Today heading */}
-            <h2 className="text-lg font-semibold mt-8 mb-4">{m.today}</h2>
-
-            <div className="grid lg:grid-cols-3 gap-4">
-              {/* Revenue */}
-              <div className="lg:col-span-2 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-                <span className="flex items-center gap-2 text-[var(--txt3)] text-xs mb-4"><Activity size={14} /> {m.revenue}</span>
-                <div className="flex items-end gap-6 mb-5">
-                  <div>
-                    <span className="flex items-center gap-1.5 text-[11px] text-[var(--txt3)]"><span className="h-2 w-2 rounded-full bg-[var(--txt2)]" /> {m.todayLbl}</span>
-                    <p className="text-2xl font-semibold tabular-nums mt-1">{cf2(d.revToday)}</p>
-                  </div>
-                  <div>
-                    <span className="flex items-center gap-1.5 text-[11px] text-[var(--txt3)]"><span className="h-2 w-2 rounded-full bg-[var(--txt4)]" /> {m.yesterday}</span>
-                    <p className="text-2xl font-semibold tabular-nums mt-1 text-[var(--txt2)]">{cf2(d.revYest)}</p>
-                  </div>
-                  <span className={`ml-auto flex items-center gap-0.5 text-xs ${d.revDelta >= 0 ? "text-emerald-500" : "text-red-500"}`}>
-                    {d.revDelta >= 0 ? <ArrowUp size={13} /> : <ArrowDown size={13} />}{pctSigned(d.revDelta)}
-                  </span>
-                </div>
-                <div className="h-64 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={d.revBars} margin={{ top: 4, right: 0, bottom: 0, left: -16 }}>
-                      <defs>
-                        <linearGradient id="barFade" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor={c.barTop} />
-                          <stop offset="100%" stopColor={c.barBottom} />
-                        </linearGradient>
-                      </defs>
-                      <XAxis dataKey="date" tick={{ fill: c.tick, fontSize: 10 }} tickLine={false} axisLine={false} minTickGap={20} />
-                      <YAxis tick={{ fill: c.tick, fontSize: 10 }} tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => "$" + compact(v)} />
-                      <Tooltip content={<RevenueTooltip c={c} />} cursor={{ fill: c.cursor }} />
-                      <Bar dataKey="revenue" fill="url(#barFade)" radius={[2, 2, 0, 0]} maxBarSize={22} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Right column */}
-              <div className="flex flex-col gap-4">
-                {/* Budget */}
-                <div className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-                  <span className="flex items-center gap-2 text-[var(--txt3)] text-xs mb-4"><Target size={14} /> {m.budget}</span>
-                  <div className="flex items-end justify-between mb-4">
-                    <div>
-                      <p className="text-[11px] text-[var(--txt3)]">{m.usedToday}</p>
-                      <p className="text-xl font-semibold tabular-nums mt-0.5">{cf2(d.usedToday)}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[11px] text-[var(--txt3)]">{m.allowance}</p>
-                      <p className="text-xl font-semibold tabular-nums mt-0.5 text-[var(--txt2)]">{cf(d.allowance)}</p>
-                    </div>
-                  </div>
-                  <div className="relative h-20 rounded-lg bg-[var(--track)] overflow-hidden flex items-center justify-center">
-                    <div className="absolute inset-y-0 left-0" style={{ width: `${d.usedPct}%`, background: `linear-gradient(to top, ${c.budgetBottom}, ${c.budgetTop})` }} />
-                    <span className="relative text-sm font-semibold">{d.usedPct}% <span className="text-[var(--txt3)] font-normal">{m.used}</span></span>
-                  </div>
-                </div>
-
-                {/* Peak day */}
-                <div className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-                  <span className="flex items-center gap-2 text-[var(--txt3)] text-xs mb-3"><BarChart3 size={14} /> {m.peak}</span>
-                  <p className="text-lg font-semibold">{d.peak.day}</p>
-                  <p className="text-[11px] text-[var(--txt3)] mb-3">{m.peakSub(d.peak.day, d.peakShare)}</p>
-                  <div className="h-20 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={d.wdChart} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-                        <XAxis dataKey="day" tick={{ fill: c.tick, fontSize: 9 }} tickLine={false} axisLine={false} interval={0} />
-                        <Bar dataKey="leads" radius={[2, 2, 0, 0]} maxBarSize={20}>
-                          {d.wdChart.map((w, i) => (
-                            <Cell key={i} fill={w.day === d.peak.day ? ACCENT : c.nonPeak} />
-                          ))}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </>
+      <DataTable
+        id="table-h"
+        title={m.table}
+        hint={m.tableHint}
+        cols={m.cols}
+        groups={[leadCampaign, salesCampaign, trafficCampaign].map((camp) =>
+          [
+            { id: camp.campaign_id, row: camp, head: true },
+            ...adsetsOf(camp.campaign_name).sort(byCost).map((a) => ({ id: a.adset_id, row: a, head: false })),
+          ].map(({ id, row, head }) => {
+            const key = resultKey(row)
+            const lead = id === best.adset_id
+            return {
+              key: id,
+              level: head ? ("head" as const) : ("child" as const),
+              cells: [
+                name(id),
+                f.money(row.spend),
+                f.pct(row.ctr, 2),
+                `${f.n(row[key])} ${m.results[key]}`,
+                usd2(costPerResult(row)),
+                row.revenue > 0 ? f.n(row.revenue / row.spend, 2) + "×" : "–",
+              ],
+              tag: lead ? m.cheapest : undefined,
+              accent: lead ? 4 : undefined,
+            }
+          }),
         )}
-      </div>
-    </div>
+      />
+    </DashPage>
   )
 }

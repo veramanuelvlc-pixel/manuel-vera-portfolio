@@ -1218,5 +1218,527 @@
       "cpl": 0.0,
       "ctr": 3.3085
     }
+  ],
+  "by_week_adset": [
+    {
+      "week": "2024-01-01",
+      "adset_id": "adset_001",
+      "spend": 957.89,
+      "leads": 124,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-01",
+      "adset_id": "adset_002",
+      "spend": 1496.84,
+      "leads": 283,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-01",
+      "adset_id": "adset_003",
+      "spend": 956.61,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-01",
+      "adset_id": "adset_004",
+      "spend": 751.75,
+      "leads": 0,
+      "purchases": 57,
+      "revenue": 11900.12
+    },
+    {
+      "week": "2024-01-01",
+      "adset_id": "adset_005",
+      "spend": 1492.05,
+      "leads": 0,
+      "purchases": 129,
+      "revenue": 26041.59
+    },
+    {
+      "week": "2024-01-08",
+      "adset_id": "adset_001",
+      "spend": 1005.41,
+      "leads": 183,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-08",
+      "adset_id": "adset_002",
+      "spend": 1545.21,
+      "leads": 293,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-08",
+      "adset_id": "adset_003",
+      "spend": 904.17,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-08",
+      "adset_id": "adset_004",
+      "spend": 773.29,
+      "leads": 0,
+      "purchases": 62,
+      "revenue": 12647.59
+    },
+    {
+      "week": "2024-01-08",
+      "adset_id": "adset_005",
+      "spend": 1561.23,
+      "leads": 0,
+      "purchases": 152,
+      "revenue": 23471.03
+    },
+    {
+      "week": "2024-01-15",
+      "adset_id": "adset_001",
+      "spend": 926.33,
+      "leads": 176,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-15",
+      "adset_id": "adset_002",
+      "spend": 1559.78,
+      "leads": 274,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-15",
+      "adset_id": "adset_003",
+      "spend": 952.45,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-15",
+      "adset_id": "adset_004",
+      "spend": 878.67,
+      "leads": 0,
+      "purchases": 67,
+      "revenue": 13493.62
+    },
+    {
+      "week": "2024-01-15",
+      "adset_id": "adset_005",
+      "spend": 1512.18,
+      "leads": 0,
+      "purchases": 161,
+      "revenue": 29515.03
+    },
+    {
+      "week": "2024-01-22",
+      "adset_id": "adset_001",
+      "spend": 976.46,
+      "leads": 157,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-22",
+      "adset_id": "adset_002",
+      "spend": 1510.26,
+      "leads": 288,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-22",
+      "adset_id": "adset_003",
+      "spend": 944.34,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-22",
+      "adset_id": "adset_004",
+      "spend": 802.61,
+      "leads": 0,
+      "purchases": 74,
+      "revenue": 15557.36
+    },
+    {
+      "week": "2024-01-22",
+      "adset_id": "adset_005",
+      "spend": 1503.89,
+      "leads": 0,
+      "purchases": 155,
+      "revenue": 26830.6
+    },
+    {
+      "week": "2024-01-29",
+      "adset_id": "adset_001",
+      "spend": 1017.0,
+      "leads": 204,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-29",
+      "adset_id": "adset_002",
+      "spend": 1629.72,
+      "leads": 305,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-29",
+      "adset_id": "adset_003",
+      "spend": 930.66,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-01-29",
+      "adset_id": "adset_004",
+      "spend": 845.38,
+      "leads": 0,
+      "purchases": 71,
+      "revenue": 12354.02
+    },
+    {
+      "week": "2024-01-29",
+      "adset_id": "adset_005",
+      "spend": 1576.08,
+      "leads": 0,
+      "purchases": 155,
+      "revenue": 29979.21
+    },
+    {
+      "week": "2024-02-05",
+      "adset_id": "adset_001",
+      "spend": 968.25,
+      "leads": 189,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-05",
+      "adset_id": "adset_002",
+      "spend": 1745.01,
+      "leads": 339,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-05",
+      "adset_id": "adset_003",
+      "spend": 976.68,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-05",
+      "adset_id": "adset_004",
+      "spend": 833.41,
+      "leads": 0,
+      "purchases": 60,
+      "revenue": 11703.49
+    },
+    {
+      "week": "2024-02-05",
+      "adset_id": "adset_005",
+      "spend": 1524.27,
+      "leads": 0,
+      "purchases": 172,
+      "revenue": 31597.2
+    },
+    {
+      "week": "2024-02-12",
+      "adset_id": "adset_001",
+      "spend": 991.19,
+      "leads": 210,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-12",
+      "adset_id": "adset_002",
+      "spend": 1630.08,
+      "leads": 263,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-12",
+      "adset_id": "adset_003",
+      "spend": 982.96,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-12",
+      "adset_id": "adset_004",
+      "spend": 907.07,
+      "leads": 0,
+      "purchases": 70,
+      "revenue": 11558.84
+    },
+    {
+      "week": "2024-02-12",
+      "adset_id": "adset_005",
+      "spend": 1641.14,
+      "leads": 0,
+      "purchases": 140,
+      "revenue": 23263.54
+    },
+    {
+      "week": "2024-02-19",
+      "adset_id": "adset_001",
+      "spend": 1099.77,
+      "leads": 176,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-19",
+      "adset_id": "adset_002",
+      "spend": 1658.23,
+      "leads": 294,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-19",
+      "adset_id": "adset_003",
+      "spend": 982.95,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-19",
+      "adset_id": "adset_004",
+      "spend": 750.94,
+      "leads": 0,
+      "purchases": 56,
+      "revenue": 11760.94
+    },
+    {
+      "week": "2024-02-19",
+      "adset_id": "adset_005",
+      "spend": 1557.4,
+      "leads": 0,
+      "purchases": 126,
+      "revenue": 21723.19
+    },
+    {
+      "week": "2024-02-26",
+      "adset_id": "adset_001",
+      "spend": 1050.02,
+      "leads": 207,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-26",
+      "adset_id": "adset_002",
+      "spend": 1666.46,
+      "leads": 214,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-26",
+      "adset_id": "adset_003",
+      "spend": 1093.85,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-02-26",
+      "adset_id": "adset_004",
+      "spend": 863.03,
+      "leads": 0,
+      "purchases": 71,
+      "revenue": 13860.86
+    },
+    {
+      "week": "2024-02-26",
+      "adset_id": "adset_005",
+      "spend": 1826.85,
+      "leads": 0,
+      "purchases": 185,
+      "revenue": 33944.78
+    },
+    {
+      "week": "2024-03-04",
+      "adset_id": "adset_001",
+      "spend": 1095.97,
+      "leads": 234,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-04",
+      "adset_id": "adset_002",
+      "spend": 1662.76,
+      "leads": 257,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-04",
+      "adset_id": "adset_003",
+      "spend": 998.76,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-04",
+      "adset_id": "adset_004",
+      "spend": 925.75,
+      "leads": 0,
+      "purchases": 74,
+      "revenue": 13509.28
+    },
+    {
+      "week": "2024-03-04",
+      "adset_id": "adset_005",
+      "spend": 1804.36,
+      "leads": 0,
+      "purchases": 98,
+      "revenue": 17941.01
+    },
+    {
+      "week": "2024-03-11",
+      "adset_id": "adset_001",
+      "spend": 1000.19,
+      "leads": 163,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-11",
+      "adset_id": "adset_002",
+      "spend": 1677.35,
+      "leads": 265,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-11",
+      "adset_id": "adset_003",
+      "spend": 1120.0,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-11",
+      "adset_id": "adset_004",
+      "spend": 875.26,
+      "leads": 0,
+      "purchases": 63,
+      "revenue": 12681.08
+    },
+    {
+      "week": "2024-03-11",
+      "adset_id": "adset_005",
+      "spend": 1590.46,
+      "leads": 0,
+      "purchases": 193,
+      "revenue": 34591.93
+    },
+    {
+      "week": "2024-03-18",
+      "adset_id": "adset_001",
+      "spend": 1048.08,
+      "leads": 182,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-18",
+      "adset_id": "adset_002",
+      "spend": 1706.22,
+      "leads": 264,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-18",
+      "adset_id": "adset_003",
+      "spend": 1026.91,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-18",
+      "adset_id": "adset_004",
+      "spend": 886.71,
+      "leads": 0,
+      "purchases": 56,
+      "revenue": 9701.88
+    },
+    {
+      "week": "2024-03-18",
+      "adset_id": "adset_005",
+      "spend": 1706.58,
+      "leads": 0,
+      "purchases": 194,
+      "revenue": 43622.02
+    },
+    {
+      "week": "2024-03-25",
+      "adset_id": "adset_001",
+      "spend": 1089.5,
+      "leads": 203,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-25",
+      "adset_id": "adset_002",
+      "spend": 1654.14,
+      "leads": 320,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-25",
+      "adset_id": "adset_003",
+      "spend": 1136.3,
+      "leads": 0,
+      "purchases": 0,
+      "revenue": 0.0
+    },
+    {
+      "week": "2024-03-25",
+      "adset_id": "adset_004",
+      "spend": 923.35,
+      "leads": 0,
+      "purchases": 78,
+      "revenue": 17127.07
+    },
+    {
+      "week": "2024-03-25",
+      "adset_id": "adset_005",
+      "spend": 1794.86,
+      "leads": 0,
+      "purchases": 165,
+      "revenue": 31202.12
+    }
   ]
 }

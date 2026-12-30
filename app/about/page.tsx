@@ -7,7 +7,8 @@ import { SiteNav } from "@/components/site/site-nav"
 import { SiteFooter } from "@/components/site/site-footer"
 import { Reveal } from "@/components/site/reveal"
 import { SkipLink } from "@/components/site/skip-link"
-import realEstateShot from "@/public/images/work/real-estate.png"
+import { Portrait } from "@/components/site/portrait"
+import { DataWave } from "@/components/site/data-wave"
 import metaAdsShot from "@/public/images/work/meta-ads.png"
 import Link from "next/link"
 import playfairEngland from "@/public/images/archive/playfair-england-1786.jpg"
@@ -21,7 +22,7 @@ const PLAYFAIR_SCOTLAND =
 function Archive({ src, href, caption, alt }: { src: typeof playfairEngland; href: string; caption: string; alt: string }) {
   return (
     <figure data-reveal>
-      <Image src={src} alt={alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-auto w-full" />
+      <Image src={src} alt={alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-auto w-full rounded-lg" />
       <figcaption className="mt-3 max-w-[48ch] text-[length:var(--step-small)] text-[var(--muted)]">
         <a href={href} target="_blank" rel="noopener noreferrer" className="mv-link">
           {caption}
@@ -43,9 +44,10 @@ export default function About() {
 
       <main id="main">
         {/* Intro */}
-        <section className="grid gap-12 px-[var(--gutter)] pb-32 pt-16 lg:grid-cols-[1fr_1fr] lg:pb-44 lg:pt-24">
-          <div>
-            <h1 data-reveal className="text-[clamp(3.25rem,1rem+7.4vw,7.5rem)] leading-[0.92]">
+        <section className="mv-studio relative grid items-center overflow-hidden px-[var(--gutter)] pb-20 pt-6 lg:grid-cols-2 lg:gap-12 lg:pb-0 lg:pt-10">
+          <DataWave id="wave-about" className="absolute bottom-0 left-0 h-[38%] w-full opacity-70" />
+          <div className="relative z-10 order-2 -mt-4 lg:order-1 lg:mt-0 lg:pb-16">
+            <h1 data-reveal className="text-[length:var(--step-title)]">
               {a.title}
             </h1>
             <p data-reveal style={{ "--i": 1 } as React.CSSProperties} className="mt-8 max-w-[34ch] text-[length:var(--step-lead)] leading-[1.4]">
@@ -62,19 +64,13 @@ export default function About() {
               {a.download}
             </a>
           </div>
-          <figure data-reveal style={{ "--i": 2 } as React.CSSProperties} className="self-end bg-[#0a0a0a]">
-            <Image
-              src={realEstateShot}
-              alt={locale === "es" ? "Dashboard de Real Estate con revenue por barrio de Madrid" : "Real Estate dashboard with revenue by Madrid area"}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="h-auto w-full"
-              priority
-            />
-          </figure>
+          <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:max-w-[min(720px,calc(100svh-var(--nav-h)-40px))]">
+            <Portrait sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
         </section>
 
         {/* Career */}
-        <section aria-labelledby="career-h" className="bg-[var(--paper)] px-[var(--gutter)] py-28 lg:py-40">
+        <section aria-labelledby="career-h" className="mv-cream px-[var(--gutter)] py-28 lg:py-40">
           <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-12">
             <h2 id="career-h" data-reveal className="text-[length:var(--step-head)]">
               {a.experience}
@@ -111,7 +107,7 @@ export default function About() {
                 {t.projectsPage.open}
               </Link>
             </figcaption>
-            <div className="order-1 bg-[#0a0a0a] lg:order-2">
+            <div className="order-1 overflow-hidden rounded-lg lg:order-2">
               <Image src={metaAdsShot} alt={t.stats.photoAlt} sizes="(min-width: 1024px) 66vw, 100vw" className="h-auto w-full" />
             </div>
           </figure>

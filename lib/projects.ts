@@ -25,8 +25,8 @@ export const projects: Project[] = [
       en: "Which campaign and audience bring the cheapest lead this week?",
     },
     description: {
-      es: "Noventa días de inversión, leads, compras e ingresos por campaña y por adset, con CPL, CTR y ROAS diarios.",
-      en: "Ninety days of spend, leads, purchases and revenue by campaign and ad set, with daily CPL, CTR and ROAS.",
+      es: "Trece semanas de inversión, leads, compras e ingresos por campaña y por audiencia, con CPL semanal, CTR y ROAS.",
+      en: "Thirteen weeks of spend, leads, purchases and revenue by campaign and audience, with weekly CPL, CTR and ROAS.",
     },
     stack: "Python, Meta Ads API, Recharts, Next.js",
   },
@@ -40,8 +40,8 @@ export const projects: Project[] = [
       en: "Which categories carry revenue, and at which funnel step is the sale lost?",
     },
     description: {
-      es: "Un año de pedidos: revenue mensual, ticket medio, LTV por cohorte, churn y el funnel desde la sesión hasta la compra.",
-      en: "A year of orders: monthly revenue, average order value, LTV by cohort, churn and the funnel from session to purchase.",
+      es: "Un año de pedidos: ingresos por mes y categoría, ticket medio, gasto por cliente y el embudo desde la sesión hasta la compra.",
+      en: "A year of orders: revenue by month and category, average order value, spend per customer and the funnel from session to purchase.",
     },
     stack: "Python, pandas, Recharts, Next.js",
   },
@@ -55,8 +55,8 @@ export const projects: Project[] = [
       en: "Which flows and subject lines drive revenue, not just opens?",
     },
     description: {
-      es: "Apertura, clics y revenue atribuido por semana y por campaña, con cinco tests A/B de asunto y su ganador.",
-      en: "Opens, clicks and attributed revenue by week and by campaign, with five subject-line A/B tests and their winner.",
+      es: "Apertura, clics e ingresos atribuidos por tipo de correo, semana y campaña, con cinco tests A/B de asunto y su ganador.",
+      en: "Opens, clicks and attributed revenue by email type, week and campaign, with five subject-line A/B tests and their winner.",
     },
     stack: "Klaviyo API, Python, Recharts",
   },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Script from "next/script"
-import { inter, jetbrainsMono, zilla } from "@/lib/fonts"
+import { inter, jetbrainsMono, sourceSerif, urbanist } from "@/lib/fonts"
 import { LocaleProvider } from "@/lib/locale-context"
 import "./globals.css"
 
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${zilla.variable} font-sans bg-[#0A0A0A] text-white antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} ${urbanist.variable} ${sourceSerif.variable} font-sans bg-[#0A0A0A] text-white antialiased`}
       >
         <LocaleProvider>{children}</LocaleProvider>
       </body>

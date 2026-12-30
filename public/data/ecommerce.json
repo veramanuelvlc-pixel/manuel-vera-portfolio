@@ -136,6 +136,368 @@
       "aov": 31.89
     }
   ],
+  "by_month_category": [
+    {
+      "month": "2024-01",
+      "category": "Beauty",
+      "revenue": 60188.43
+    },
+    {
+      "month": "2024-01",
+      "category": "Books",
+      "revenue": 12698.74
+    },
+    {
+      "month": "2024-01",
+      "category": "Clothing",
+      "revenue": 218783.29
+    },
+    {
+      "month": "2024-01",
+      "category": "Electronics",
+      "revenue": 834693.32
+    },
+    {
+      "month": "2024-01",
+      "category": "Home",
+      "revenue": 311832.58
+    },
+    {
+      "month": "2024-01",
+      "category": "Sports",
+      "revenue": 149870.37
+    },
+    {
+      "month": "2024-02",
+      "category": "Beauty",
+      "revenue": 59868.16
+    },
+    {
+      "month": "2024-02",
+      "category": "Books",
+      "revenue": 14774.99
+    },
+    {
+      "month": "2024-02",
+      "category": "Clothing",
+      "revenue": 207277.97
+    },
+    {
+      "month": "2024-02",
+      "category": "Electronics",
+      "revenue": 805781.96
+    },
+    {
+      "month": "2024-02",
+      "category": "Home",
+      "revenue": 289076.66
+    },
+    {
+      "month": "2024-02",
+      "category": "Sports",
+      "revenue": 159720.51
+    },
+    {
+      "month": "2024-03",
+      "category": "Beauty",
+      "revenue": 62712.64
+    },
+    {
+      "month": "2024-03",
+      "category": "Books",
+      "revenue": 15699.76
+    },
+    {
+      "month": "2024-03",
+      "category": "Clothing",
+      "revenue": 226518.71
+    },
+    {
+      "month": "2024-03",
+      "category": "Electronics",
+      "revenue": 897461.43
+    },
+    {
+      "month": "2024-03",
+      "category": "Home",
+      "revenue": 295996.8
+    },
+    {
+      "month": "2024-03",
+      "category": "Sports",
+      "revenue": 154524.62
+    },
+    {
+      "month": "2024-04",
+      "category": "Beauty",
+      "revenue": 56021.02
+    },
+    {
+      "month": "2024-04",
+      "category": "Books",
+      "revenue": 13422.99
+    },
+    {
+      "month": "2024-04",
+      "category": "Clothing",
+      "revenue": 218498.52
+    },
+    {
+      "month": "2024-04",
+      "category": "Electronics",
+      "revenue": 931123.75
+    },
+    {
+      "month": "2024-04",
+      "category": "Home",
+      "revenue": 302506.81
+    },
+    {
+      "month": "2024-04",
+      "category": "Sports",
+      "revenue": 160847.61
+    },
+    {
+      "month": "2024-05",
+      "category": "Beauty",
+      "revenue": 66972.16
+    },
+    {
+      "month": "2024-05",
+      "category": "Books",
+      "revenue": 15443.59
+    },
+    {
+      "month": "2024-05",
+      "category": "Clothing",
+      "revenue": 240040.26
+    },
+    {
+      "month": "2024-05",
+      "category": "Electronics",
+      "revenue": 927753.27
+    },
+    {
+      "month": "2024-05",
+      "category": "Home",
+      "revenue": 332019.29
+    },
+    {
+      "month": "2024-05",
+      "category": "Sports",
+      "revenue": 173809.97
+    },
+    {
+      "month": "2024-06",
+      "category": "Beauty",
+      "revenue": 66547.53
+    },
+    {
+      "month": "2024-06",
+      "category": "Books",
+      "revenue": 14636.43
+    },
+    {
+      "month": "2024-06",
+      "category": "Clothing",
+      "revenue": 243758.34
+    },
+    {
+      "month": "2024-06",
+      "category": "Electronics",
+      "revenue": 913397.19
+    },
+    {
+      "month": "2024-06",
+      "category": "Home",
+      "revenue": 357374.82
+    },
+    {
+      "month": "2024-06",
+      "category": "Sports",
+      "revenue": 175556.64
+    },
+    {
+      "month": "2024-07",
+      "category": "Beauty",
+      "revenue": 82641.97
+    },
+    {
+      "month": "2024-07",
+      "category": "Books",
+      "revenue": 21456.31
+    },
+    {
+      "month": "2024-07",
+      "category": "Clothing",
+      "revenue": 301821.51
+    },
+    {
+      "month": "2024-07",
+      "category": "Electronics",
+      "revenue": 1176322.26
+    },
+    {
+      "month": "2024-07",
+      "category": "Home",
+      "revenue": 393995.33
+    },
+    {
+      "month": "2024-07",
+      "category": "Sports",
+      "revenue": 198562.82
+    },
+    {
+      "month": "2024-08",
+      "category": "Beauty",
+      "revenue": 68176.42
+    },
+    {
+      "month": "2024-08",
+      "category": "Books",
+      "revenue": 17168.41
+    },
+    {
+      "month": "2024-08",
+      "category": "Clothing",
+      "revenue": 263960.54
+    },
+    {
+      "month": "2024-08",
+      "category": "Electronics",
+      "revenue": 1031059.69
+    },
+    {
+      "month": "2024-08",
+      "category": "Home",
+      "revenue": 362823.31
+    },
+    {
+      "month": "2024-08",
+      "category": "Sports",
+      "revenue": 178182.18
+    },
+    {
+      "month": "2024-09",
+      "category": "Beauty",
+      "revenue": 76467.01
+    },
+    {
+      "month": "2024-09",
+      "category": "Books",
+      "revenue": 18251.98
+    },
+    {
+      "month": "2024-09",
+      "category": "Clothing",
+      "revenue": 274218.46
+    },
+    {
+      "month": "2024-09",
+      "category": "Electronics",
+      "revenue": 999013.14
+    },
+    {
+      "month": "2024-09",
+      "category": "Home",
+      "revenue": 355115.53
+    },
+    {
+      "month": "2024-09",
+      "category": "Sports",
+      "revenue": 172389.45
+    },
+    {
+      "month": "2024-10",
+      "category": "Beauty",
+      "revenue": 73605.42
+    },
+    {
+      "month": "2024-10",
+      "category": "Books",
+      "revenue": 19938.56
+    },
+    {
+      "month": "2024-10",
+      "category": "Clothing",
+      "revenue": 275245.29
+    },
+    {
+      "month": "2024-10",
+      "category": "Electronics",
+      "revenue": 1061586.28
+    },
+    {
+      "month": "2024-10",
+      "category": "Home",
+      "revenue": 391033.47
+    },
+    {
+      "month": "2024-10",
+      "category": "Sports",
+      "revenue": 180542.77
+    },
+    {
+      "month": "2024-11",
+      "category": "Beauty",
+      "revenue": 116254.96
+    },
+    {
+      "month": "2024-11",
+      "category": "Books",
+      "revenue": 29595.07
+    },
+    {
+      "month": "2024-11",
+      "category": "Clothing",
+      "revenue": 447383.88
+    },
+    {
+      "month": "2024-11",
+      "category": "Electronics",
+      "revenue": 1776635.18
+    },
+    {
+      "month": "2024-11",
+      "category": "Home",
+      "revenue": 608555.67
+    },
+    {
+      "month": "2024-11",
+      "category": "Sports",
+      "revenue": 318085.75
+    },
+    {
+      "month": "2024-12",
+      "category": "Beauty",
+      "revenue": 124475.24
+    },
+    {
+      "month": "2024-12",
+      "category": "Books",
+      "revenue": 31184.24
+    },
+    {
+      "month": "2024-12",
+      "category": "Clothing",
+      "revenue": 460197.99
+    },
+    {
+      "month": "2024-12",
+      "category": "Electronics",
+      "revenue": 1852843.33
+    },
+    {
+      "month": "2024-12",
+      "category": "Home",
+      "revenue": 663597.23
+    },
+    {
+      "month": "2024-12",
+      "category": "Sports",
+      "revenue": 329375.17
+    }
+  ],
   "top_products": [
     {
       "product": "Wireless Earbuds",

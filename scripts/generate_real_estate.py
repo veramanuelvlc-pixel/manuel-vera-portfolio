@@ -94,6 +94,7 @@ by_room_type = df.groupby("room_type").agg(
     listings=("listing_id", "count"),
     avg_price=("price", "mean"),
     occupancy=("occupancy", "mean"),
+    est_revenue=("est_revenue", "sum"),
 ).reset_index()
 by_room_type["avg_price"] = by_room_type["avg_price"].round(0)
 by_room_type["occupancy"] = (by_room_type["occupancy"] * 100).round(1)

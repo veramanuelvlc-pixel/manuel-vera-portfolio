@@ -113,6 +113,18 @@ by_week["click_rate"] = (by_week["clicks"] / by_week["delivered"] * 100).round(2
 by_week["revenue"] = by_week["revenue"].round(2)
 by_week = by_week[["week", "sent", "open_rate", "click_rate", "revenue", "orders"]]
 
+# ---- By campaign type, over every campaign (not just the top ten) ----
+by_type = df.groupby("type").agg(
+    campaigns=("campaign_id", "count"),
+    sent=("sent", "sum"),
+    delivered=("delivered", "sum"),
+    opens=("opens", "sum"),
+    clicks=("clicks", "sum"),
+    orders=("orders", "sum"),
+    revenue=("revenue", "sum"),
+).reset_index().round(2).sort_values("revenue", ascending=False)
+by_week_type = df.groupby(["week", "type"]).agg(revenue=("revenue", "sum")).reset_index().round(2)
+
 # ---- Top campaigns by revenue ----
 top_campaigns = df.sort_values("revenue", ascending=False).head(10)[
     ["campaign_name", "type", "sent", "open_rate", "click_rate", "revenue"]
@@ -159,6 +171,8 @@ for name, ctype, subj_a, subj_b in ab_specs:
 output = {
     "totals": totals,
     "by_week": by_week.to_dict(orient="records"),
+    "by_type": by_type.to_dict(orient="records"),
+    "by_week_type": by_week_type.to_dict(orient="records"),
     "top_campaigns": top_campaigns.to_dict(orient="records"),
     "ab_tests": ab_tests,
 }

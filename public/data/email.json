@@ -112,6 +112,180 @@
       "orders": 293
     }
   ],
+  "by_type": [
+    {
+      "type": "Abandoned Cart",
+      "campaigns": 3,
+      "sent": 111418,
+      "delivered": 108199,
+      "opens": 55808,
+      "clicks": 15373,
+      "orders": 2284,
+      "revenue": 347406.01
+    },
+    {
+      "type": "Welcome",
+      "campaigns": 5,
+      "sent": 127751,
+      "delivered": 124138,
+      "opens": 75132,
+      "clicks": 14572,
+      "orders": 1176,
+      "revenue": 127257.33
+    },
+    {
+      "type": "Promo",
+      "campaigns": 10,
+      "sent": 335118,
+      "delivered": 327709,
+      "opens": 95991,
+      "clicks": 16388,
+      "orders": 998,
+      "revenue": 77613.19
+    },
+    {
+      "type": "Newsletter",
+      "campaigns": 8,
+      "sent": 268256,
+      "delivered": 261652,
+      "opens": 103581,
+      "clicks": 8600,
+      "orders": 346,
+      "revenue": 35971.95
+    },
+    {
+      "type": "Win-back",
+      "campaigns": 4,
+      "sent": 124275,
+      "delivered": 121238,
+      "opens": 28480,
+      "clicks": 4264,
+      "orders": 117,
+      "revenue": 9073.82
+    }
+  ],
+  "by_week_type": [
+    {
+      "week": "W01",
+      "type": "Newsletter",
+      "revenue": 9969.43
+    },
+    {
+      "week": "W01",
+      "type": "Promo",
+      "revenue": 7078.94
+    },
+    {
+      "week": "W02",
+      "type": "Abandoned Cart",
+      "revenue": 205944.62
+    },
+    {
+      "week": "W02",
+      "type": "Newsletter",
+      "revenue": 2830.04
+    },
+    {
+      "week": "W03",
+      "type": "Newsletter",
+      "revenue": 5327.23
+    },
+    {
+      "week": "W03",
+      "type": "Promo",
+      "revenue": 12696.75
+    },
+    {
+      "week": "W04",
+      "type": "Promo",
+      "revenue": 17828.15
+    },
+    {
+      "week": "W05",
+      "type": "Welcome",
+      "revenue": 35472.86
+    },
+    {
+      "week": "W05",
+      "type": "Win-back",
+      "revenue": 2146.24
+    },
+    {
+      "week": "W06",
+      "type": "Abandoned Cart",
+      "revenue": 79452.86
+    },
+    {
+      "week": "W06",
+      "type": "Newsletter",
+      "revenue": 6104.26
+    },
+    {
+      "week": "W06",
+      "type": "Win-back",
+      "revenue": 2754.54
+    },
+    {
+      "week": "W07",
+      "type": "Newsletter",
+      "revenue": 2633.68
+    },
+    {
+      "week": "W07",
+      "type": "Promo",
+      "revenue": 8638.37
+    },
+    {
+      "week": "W07",
+      "type": "Win-back",
+      "revenue": 671.25
+    },
+    {
+      "week": "W08",
+      "type": "Welcome",
+      "revenue": 33130.64
+    },
+    {
+      "week": "W08",
+      "type": "Win-back",
+      "revenue": 3501.79
+    },
+    {
+      "week": "W09",
+      "type": "Promo",
+      "revenue": 8554.23
+    },
+    {
+      "week": "W09",
+      "type": "Welcome",
+      "revenue": 14614.37
+    },
+    {
+      "week": "W10",
+      "type": "Newsletter",
+      "revenue": 2316.21
+    },
+    {
+      "week": "W10",
+      "type": "Welcome",
+      "revenue": 44039.46
+    },
+    {
+      "week": "W11",
+      "type": "Abandoned Cart",
+      "revenue": 62008.53
+    },
+    {
+      "week": "W11",
+      "type": "Newsletter",
+      "revenue": 6791.1
+    },
+    {
+      "week": "W12",
+      "type": "Promo",
+      "revenue": 22816.75
+    }
+  ],
   "top_campaigns": [
     {
       "campaign_name": "\u00bfOlvidaste algo? 3",

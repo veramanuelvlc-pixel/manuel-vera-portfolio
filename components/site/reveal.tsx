@@ -2,13 +2,13 @@
 import { useEffect } from "react"
 
 /**
- * Adds `is-in` to every `[data-reveal]` and `.stripe` element once it enters
+ * Adds `is-in` to every `[data-reveal]` element once it enters
  * the viewport. Stagger comes from a `--i` custom property set in markup.
  * Content is only hidden under `html.js`, so nothing stays invisible without it.
  */
 export function Reveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".mv [data-reveal], .mv .stripe")
+    const els = document.querySelectorAll<HTMLElement>(".mv [data-reveal]")
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-in"))
       return
